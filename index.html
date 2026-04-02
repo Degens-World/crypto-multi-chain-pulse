@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Chain Pulse | BTC · ETH · ERG Live Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="pulse-dot"></span>
+        <span>Multi-Chain Pulse</span>
+      </div>
+      <div class="header-meta">
+        <span id="last-update">Initializing...</span>
+        <button id="refresh-btn" onclick="refreshAll()">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fear & Greed Banner -->
+  <div class="fg-banner" id="fg-banner">
+    <span class="fg-label">Market Sentiment:</span>
+    <span id="fg-value" class="fg-value">—</span>
+    <span id="fg-text" class="fg-text">Loading...</span>
+    <span class="fg-source">via alternative.me</span>
+  </div>
+
+  <main>
+    <!-- Chain Cards -->
+    <div class="chain-grid">
+      <!-- Bitcoin -->
+      <div class="chain-card btc" id="card-btc">
+        <div class="chain-header">
+          <div class="chain-icon btc-icon">₿</div>
+          <div class="chain-name">
+            <span class="chain-title">Bitcoin</span>
+            <span class="chain-ticker">BTC</span>
+          </div>
+          <div class="chain-status" id="btc-status">
+            <span class="dot loading"></span>
+          </div>
+        </div>
+        <div class="chain-stats">
+          <div class="stat-row">
+            <span class="stat-label">Price</span>
+            <span class="stat-value" id="btc-price">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">24h Change</span>
+            <span class="stat-value" id="btc-change">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Market Cap</span>
+            <span class="stat-value" id="btc-mcap">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Block Height</span>
+            <span class="stat-value" id="btc-height">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Mempool Txs</span>
+            <span class="stat-value" id="btc-mempool">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Fee (sat/vB)</span>
+            <span class="stat-value" id="btc-fee">—</span>
+          </div>
+        </div>
+        <div class="chain-chart-wrap">
+          <canvas id="btc-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Ethereum -->
+      <div class="chain-card eth" id="card-eth">
+        <div class="chain-header">
+          <div class="chain-icon eth-icon">Ξ</div>
+          <div class="chain-name">
+            <span class="chain-title">Ethereum</span>
+            <span class="chain-ticker">ETH</span>
+          </div>
+          <div class="chain-status" id="eth-status">
+            <span class="dot loading"></span>
+          </div>
+        </div>
+        <div class="chain-stats">
+          <div class="stat-row">
+            <span class="stat-label">Price</span>
+            <span class="stat-value" id="eth-price">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">24h Change</span>
+            <span class="stat-value" id="eth-change">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Market Cap</span>
+            <span class="stat-value" id="eth-mcap">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Gas (Gwei)</span>
+            <span class="stat-value" id="eth-gas">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Staking APR</span>
+            <span class="stat-value" id="eth-staking">~3.5%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Total Staked</span>
+            <span class="stat-value" id="eth-staked">—</span>
+          </div>
+        </div>
+        <div class="chain-chart-wrap">
+          <canvas id="eth-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Ergo -->
+      <div class="chain-card erg" id="card-erg">
+        <div class="chain-header">
+          <div class="chain-icon erg-icon">∑</div>
+          <div class="chain-name">
+            <span class="chain-title">Ergo</span>
+            <span class="chain-ticker">ERG</span>
+          </div>
+          <div class="chain-status" id="erg-status">
+            <span class="dot loading"></span>
+          </div>
+        </div>
+        <div class="chain-stats">
+          <div class="stat-row">
+            <span class="stat-label">Price</span>
+            <span class="stat-value" id="erg-price">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">24h Change</span>
+            <span class="stat-value" id="erg-change">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Market Cap</span>
+            <span class="stat-value" id="erg-mcap">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Block Height</span>
+            <span class="stat-value" id="erg-height">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Hashrate</span>
+            <span class="stat-value" id="erg-hashrate">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Difficulty</span>
+            <span class="stat-value" id="erg-difficulty">—</span>
+          </div>
+        </div>
+        <div class="chain-chart-wrap">
+          <canvas id="erg-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+      <h2>7-Day Price Performance <span class="compare-sub">(normalized to 100)</span></h2>
+      <div class="comparison-chart-wrap">
+        <canvas id="comparison-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Market Overview Table -->
+    <section class="market-table-section">
+      <h2>Market Overview</h2>
+      <div class="table-wrap">
+        <table id="market-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Price (USD)</th>
+              <th>24h %</th>
+              <th>7d %</th>
+              <th>Market Cap</th>
+              <th>Volume 24h</th>
+              <th>Dominance</th>
+            </tr>
+          </thead>
+          <tbody id="market-tbody">
+            <tr><td colspan="7" class="loading-cell">Loading market data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: CoinGecko · Mempool.space · Ergo Explorer · Alternative.me &nbsp;|&nbsp; Auto-refresh every 60s &nbsp;|&nbsp; Built at <a href="https://degens.world" target="_blank">Degens.World</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
