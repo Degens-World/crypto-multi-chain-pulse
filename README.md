@@ -24,4 +24,4 @@ Pure HTML/CSS/JS — no build tools. Chart.js for visualizations.
 
 ## Live Demo
 
-[https://ad-crypto-multi-chain-pulse.vercel.app](https://ad-crypto-multi-chain-pulse.vercel.app)
+[https://ad-crypto-multi-chain-pulse-1775132.vercel.app)
